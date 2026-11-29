@@ -96,11 +96,12 @@ impl Game<'_> {
     pub(super) fn gather_dynamic_lights(&mut self, camera: DVec3, alpha: f64) {
         let mut out = std::mem::take(&mut self.dynamic_lights);
         out.clear();
-        let sources: Vec<Source> = self
+        let mut sources: Vec<Source> = self
             .dynamic_light_sources(alpha)
             .into_iter()
             .map(|(s, _)| s)
             .collect();
+        self.head_glow_lights(camera, &mut sources);
         dynamic_light::select(&sources, camera, &mut out);
         self.dynamic_lights = out;
     }

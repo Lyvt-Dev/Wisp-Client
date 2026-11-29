@@ -35,6 +35,13 @@ or `wisp-ctl render-distance`. The engine never streams past the world's 3,750,0
 (`options_file::WORLD_RENDER_DISTANCE`), and memory, not the number, decides how much loads.
 Source: `mods/wisp-mods/max_render/`.
 
+## Head Glow
+
+`module = "head_glow"`, `capabilities = ["head-glow"]`: placed player heads are drawn at full
+brightness with a depth-tested outline and light their surroundings (`head_glow.rs` in
+`wisp-client-render` and the game). `[head_glow]` sets `color`, `light` and `outline`.
+Source: `mods/wisp-mods/head_glow/`.
+
 ## Package format, API 1
 
 A client `.amod` is a ZIP containing exactly one UTF-8 `wisp-client-mod.toml`:

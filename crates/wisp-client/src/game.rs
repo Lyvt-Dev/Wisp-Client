@@ -117,6 +117,7 @@ mod dispense_fixture;
 mod dispenser;
 mod dragon;
 mod dynamic_lights;
+mod head_glow;
 mod emotes;
 mod enchant_effects;
 mod end;
@@ -15938,6 +15939,7 @@ impl Game<'_> {
         let mut lines = self.fishing_line(alpha, size);
         let g = self.debug_gizmos(alpha as f32, camera.to_array());
         lines.extend(g.lines);
+        self.head_glow_lines(camera, &mut lines);
         let on_top = g.on_top;
         let colored_lights = if self.title.is_none() {
             self.native_frame_visuals(camera, alpha, &mut lines)

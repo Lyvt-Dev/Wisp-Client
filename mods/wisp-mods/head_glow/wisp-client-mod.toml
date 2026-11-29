@@ -1,0 +1,13 @@
+format = "wisp-client-mod"
+api = 1
+id = "head_glow"
+name = "Head Glow"
+version = "1.0.0"
+description = "Placed player heads glow: drawn at full brightness with a coloured outline, and they light up the blocks around them. Not visible through walls."
+module = "head_glow"
+capabilities = ["head-glow"]
+
+[head_glow]
+color = 0xFFD24A
+light = 14
+outline = true

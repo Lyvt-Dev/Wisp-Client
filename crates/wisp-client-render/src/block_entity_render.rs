@@ -2177,6 +2177,30 @@ impl BlockEntityRenderer {
     pub fn renders(&self, state: u32) -> bool {
         !matches!(self.kind(state), Kind::None)
     }
+    /// The player head this state places (floor or wall), for the Head Glow module.
+    pub fn player_head(&self, state: u32) -> Option<crate::head_glow::Head> {
+        let Kind::Skull {
+            kind: SkullType::Player,
+            wall,
+            segment,
+        } = self.kind(state)
+        else {
+            return None;
+        };
+        Some(match wall {
+            Some(facing) => {
+                let s = step(facing);
+                crate::head_glow::Head {
+                    center: Vec3::new(0.5 - s[0] as f32 * 0.25, 0.5, 0.5 - s[2] as f32 * 0.25),
+                    yaw: 0.0,
+                }
+            }
+            None => crate::head_glow::Head {
+                center: Vec3::new(0.5, 0.25, 0.5),
+                yaw: (-(f32::from(*segment) * 22.5)).to_radians(),
+            },
+        })
+    }
     /// `submitCrumblingOverlay` of ChestRenderer.submit, BannerRenderer.submit,
     /// SkullBlockRenderer.submitSkull, ShulkerBoxRenderer.submit,
     /// BellRenderer.submit, LecternRenderer.submit (the book),
@@ -2556,6 +2580,8 @@ impl BlockEntityRenderer {
                 let texture = skin
                     .as_deref()
                     .unwrap_or_else(|| shapes.texture(model, texture, scene.sprites));
+                let glows = *kind == SkullType::Player && !crumbling && crate::head_glow::on();
+                let packed = if glows { 0xff } else { packed };
                 let (Some(model), Some(paint)) =
                     (shapes.models.get(model), paint(texture, 0xFFFFFF, packed))
                 else {
@@ -2591,6 +2617,12 @@ impl BlockEntityRenderer {
                 };
                 let start = out.len();
                 draw_part(model, "root", m, &anim, paint, out);
+                // Head Glow: full light, and no diffuse shading either.
+                if glows {
+                    for v in &mut out[start..] {
+                        v.color = 0xFFFF_FFFF;
+                    }
+                }
                 // `SkullBlockRenderer.resolveSkullRenderType`: a head with a profile takes
                 // the player skin's `entityTranslucent` render type.
                 if has_profile {

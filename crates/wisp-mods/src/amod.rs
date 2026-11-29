@@ -18,6 +18,9 @@ pub const VOICECHAT_SOURCE: &str =
 /// Lifts the render distance cap to `i32::MAX` chunks.
 pub const MAX_RENDER_SOURCE: &str =
     include_str!("../../../mods/wisp-mods/max_render/wisp-client-mod.toml");
+/// Placed player heads glow.
+pub const HEAD_GLOW_SOURCE: &str =
+    include_str!("../../../mods/wisp-mods/head_glow/wisp-client-mod.toml");
 const MAX_PACKAGE: u64 = 1024 * 1024;
 const MAX_MANIFEST: u64 = 64 * 1024;
 /// A floating-point precision guard, rather than the previous gameplay limit of 10x.
@@ -37,6 +40,38 @@ pub struct Definition {
     /// The zoom module's settings (absent from other modules).
     #[serde(default)]
     pub zoom: ZoomConfig,
+    /// The Head Glow module's settings (absent from other modules).
+    #[serde(default)]
+    pub head_glow: HeadGlowConfig,
+}
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(default, deny_unknown_fields)]
+pub struct HeadGlowConfig {
+    /// The outline's 0xRRGGBB.
+    pub color: u32,
+    /// The light level heads give off, 0 (none) to 15.
+    pub light: u8,
+    pub outline: bool,
+}
+impl Default for HeadGlowConfig {
+    fn default() -> Self {
+        Self {
+            color: 0xFF_D24A,
+            light: 14,
+            outline: true,
+        }
+    }
+}
+impl HeadGlowConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if self.color > 0xFF_FFFF {
+            return Err("Invalid head glow color".into());
+        }
+        if self.light > 15 {
+            return Err("Invalid head glow light level".into());
+        }
+        Ok(())
+    }
 }
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
@@ -99,9 +134,10 @@ impl Definition {
             ("zoom", [c]) if c == "camera-zoom" => m.zoom.validate()?,
             ("voicechat", [c]) if c == "voice-chat" => {}
             ("max_render", [c]) if c == "render-distance" => {}
+            ("head_glow", [c]) if c == "head-glow" => m.head_glow.validate()?,
             _ => {
                 return Err(
-                    "This Wisp build supports the camera-zoom, voice-chat and render-distance client modules"
+                    "This Wisp build supports the camera-zoom, voice-chat, render-distance and head-glow client modules"
                         .into(),
                 );
             }
@@ -114,6 +150,9 @@ impl Definition {
     }
     pub fn is_voicechat(&self) -> bool {
         self.module == "voicechat"
+    }
+    pub fn is_head_glow(&self) -> bool {
+        self.module == "head_glow"
     }
     pub fn is_max_render(&self) -> bool {
         self.module == "max_render"
@@ -372,6 +411,13 @@ mod tests {
         assert!(max.is_max_render() && !max.is_zoom());
         assert!(
             Definition::parse(&MAX_RENDER_SOURCE.replace("render-distance", "voice-chat")).is_err()
+        );
+        let glow = Definition::parse(HEAD_GLOW_SOURCE).unwrap();
+        assert!(glow.is_head_glow() && !glow.is_zoom());
+        assert_eq!(glow.head_glow, HeadGlowConfig::default());
+        assert!(Definition::parse(&HEAD_GLOW_SOURCE.replace("light = 14", "light = 16")).is_err());
+        assert!(
+            Definition::parse(&HEAD_GLOW_SOURCE.replace("[\"head-glow\"]", "[\"network\"]")).is_err()
         );
         let installed = p.join("game");
         fs::create_dir_all(installed.join(DIR)).unwrap();

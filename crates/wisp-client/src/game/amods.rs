@@ -16,6 +16,7 @@ impl Game<'_> {
         paths.dedup();
         self.voicechat_module = false;
         let mut max_render = false;
+        let mut head_glow = None;
         for path in paths {
             match Definition::read(&path) {
                 // Voice chat runs on its own (`game/voicechat.rs`): the zoom state is the rest's.
@@ -26,6 +27,19 @@ impl Game<'_> {
                 Ok(definition) if definition.is_max_render() => {
                     max_render |= amod::enabled(&game, &definition.id)
                         && !self.settings.mods.disabled.contains(&definition.id);
+                }
+                // Head Glow only switches the engine's handler on (`wisp_client::head_glow`).
+                Ok(definition) if definition.is_head_glow() => {
+                    if amod::enabled(&game, &definition.id)
+                        && !self.settings.mods.disabled.contains(&definition.id)
+                    {
+                        let c = &definition.head_glow;
+                        head_glow = Some(wisp_client::head_glow::Settings {
+                            color: c.color,
+                            light: c.light,
+                            outline: c.outline,
+                        });
+                    }
                 }
                 Ok(definition)
                     if !self
@@ -41,6 +55,7 @@ impl Game<'_> {
                 Err(e) => log::warn!("Wisp: client mod {}: {e}", path.display()),
             }
         }
+        wisp_client::head_glow::set(head_glow);
         wisp_client::options_file::set_unlimited_render_distance(max_render);
         let max = wisp_client::options_file::render_distance_max();
         if self.settings.render_distance > max {
