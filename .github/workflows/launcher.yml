@@ -100,7 +100,7 @@ jobs:
           done
       - name: Package the AppImage
         run: |
-          packaging/linux/appimage.sh launcher/target/appimage/release/wisp-launcher "$VERSION" dist target/appimage-engine
+          bash packaging/linux/appimage.sh launcher/target/appimage/release/wisp-launcher "$VERSION" dist target/appimage-engine
           cd dist && sha256sum "Wisp-Client-$VERSION-x86_64.AppImage" > "Wisp-Client-$VERSION-x86_64.AppImage.sha256"
       - name: Package the Max Render and voice chat client modules
         run: |
