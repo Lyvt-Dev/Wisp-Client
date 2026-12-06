@@ -2619,9 +2619,38 @@ impl Game<'_> {
         w: f32,
         h: f32,
     ) {
-        let (mut background, mut border_top, mut border_bottom) =
-            (0xf0100010, 0x505000ff, 0x5028007f);
+        const DEFAULT: (u32, u32, u32) = (0xf0100010, 0x505000ff, 0x5028007f);
+        let (mut background, mut border_top, mut border_bottom) = DEFAULT;
         self.native_tooltip_color(stack, &mut background, &mut border_top, &mut border_bottom);
+        // TooltipRenderUtil.extractTooltipBackground (1.20.5+): the resource packs'
+        // tooltip/background and tooltip/frame sprites, nine-sliced around the text
+        // (x - 12, y - 12, w + 24, h + 24). Only a mod that recolours the tooltip keeps
+        // the flat colours.
+        if (background, border_top, border_bottom) == DEFAULT
+            && self
+                .gui
+                .atlas
+                .sprites
+                .contains_key("gui/sprites/tooltip/background")
+        {
+            let atlas = &self.gui.atlas;
+            for sprite in [
+                "gui/sprites/tooltip/background",
+                "gui/sprites/tooltip/frame",
+            ] {
+                wisp_client::ui::nine_slice(
+                    batch,
+                    atlas,
+                    sprite,
+                    x - 12.0,
+                    y - 12.0,
+                    w + 24.0,
+                    h + 24.0,
+                    u32::MAX,
+                );
+            }
+            return;
+        }
         let convert = |color: u32| {
             let [a, r, g, b] = color.to_be_bytes();
             rgba(r, g, b, a)
