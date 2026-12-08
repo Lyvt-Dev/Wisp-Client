@@ -21,6 +21,11 @@ pub const MAX_RENDER_SOURCE: &str =
 /// Placed player heads glow.
 pub const HEAD_GLOW_SOURCE: &str =
     include_str!("../../../mods/wisp-mods/head_glow/wisp-client-mod.toml");
+/// Adjusts the world's colour saturation.
+pub const SATURATION_SOURCE: &str =
+    include_str!("../../../mods/wisp-mods/saturation/wisp-client-mod.toml");
+/// The Saturation module's highest level (300%).
+pub const MAX_SATURATION: f32 = 3.0;
 const MAX_PACKAGE: u64 = 1024 * 1024;
 const MAX_MANIFEST: u64 = 64 * 1024;
 /// A floating-point precision guard, rather than the previous gameplay limit of 10x.
@@ -43,6 +48,28 @@ pub struct Definition {
     /// The Head Glow module's settings (absent from other modules).
     #[serde(default)]
     pub head_glow: HeadGlowConfig,
+    /// The Saturation module's settings (absent from other modules).
+    #[serde(default)]
+    pub saturation: SaturationConfig,
+}
+#[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
+#[serde(default, deny_unknown_fields)]
+pub struct SaturationConfig {
+    /// 0 grey, 1 unchanged, up to [`MAX_SATURATION`].
+    pub level: f32,
+}
+impl Default for SaturationConfig {
+    fn default() -> Self {
+        Self { level: 1.3 }
+    }
+}
+impl SaturationConfig {
+    pub fn validate(&self) -> Result<(), String> {
+        if !(0.0..=MAX_SATURATION).contains(&self.level) {
+            return Err("Invalid saturation level".into());
+        }
+        Ok(())
+    }
 }
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq)]
 #[serde(default, deny_unknown_fields)]
@@ -135,9 +162,10 @@ impl Definition {
             ("voicechat", [c]) if c == "voice-chat" => {}
             ("max_render", [c]) if c == "render-distance" => {}
             ("head_glow", [c]) if c == "head-glow" => m.head_glow.validate()?,
+            ("saturation", [c]) if c == "color-saturation" => m.saturation.validate()?,
             _ => {
                 return Err(
-                    "This Wisp build supports the camera-zoom, voice-chat, render-distance and head-glow client modules"
+                    "This Wisp build supports the camera-zoom, voice-chat, render-distance, head-glow and color-saturation client modules"
                         .into(),
                 );
             }
@@ -153,6 +181,9 @@ impl Definition {
     }
     pub fn is_head_glow(&self) -> bool {
         self.module == "head_glow"
+    }
+    pub fn is_saturation(&self) -> bool {
+        self.module == "saturation"
     }
     pub fn is_max_render(&self) -> bool {
         self.module == "max_render"
@@ -307,6 +338,27 @@ pub fn save_config(game: &Path, id: &str, c: &ZoomConfig) -> Result<(), String> 
         &serde_json::to_vec_pretty(c).map_err(|e| e.to_string())?,
     )
 }
+pub fn saturation_path(game: &Path, id: &str) -> PathBuf {
+    game.join(DIR)
+        .join(".wisp-mod-data")
+        .join(id)
+        .join("saturation.json")
+}
+/// The Saturation module's saved settings, else its manifest's.
+pub fn saturation_config(game: &Path, m: &Definition) -> SaturationConfig {
+    fs::read(saturation_path(game, &m.id))
+        .ok()
+        .and_then(|b| serde_json::from_slice::<SaturationConfig>(&b).ok())
+        .filter(|c| c.validate().is_ok())
+        .unwrap_or_else(|| m.saturation.clone())
+}
+pub fn save_saturation_config(game: &Path, id: &str, c: &SaturationConfig) -> Result<(), String> {
+    c.validate()?;
+    atomic_write(
+        &saturation_path(game, id),
+        &serde_json::to_vec_pretty(c).map_err(|e| e.to_string())?,
+    )
+}
 
 /// Magnification is stored logarithmically so wheel input cannot overflow the projection.
 #[derive(Debug)]
@@ -419,8 +471,20 @@ mod tests {
         assert!(
             Definition::parse(&HEAD_GLOW_SOURCE.replace("[\"head-glow\"]", "[\"network\"]")).is_err()
         );
+        let sat = Definition::parse(SATURATION_SOURCE).unwrap();
+        assert!(sat.is_saturation() && !sat.is_zoom());
+        assert_eq!(sat.saturation, SaturationConfig::default());
+        assert!(Definition::parse(&SATURATION_SOURCE.replace("level = 1.3", "level = 3.5")).is_err());
+        assert!(Definition::parse(&SATURATION_SOURCE.replace("level = 1.3", "level = -0.1")).is_err());
         let installed = p.join("game");
         fs::create_dir_all(installed.join(DIR)).unwrap();
+        assert_eq!(saturation_config(&installed, &sat).level, 1.3);
+        save_saturation_config(&installed, "saturation", &SaturationConfig { level: 2.0 }).unwrap();
+        assert_eq!(saturation_config(&installed, &sat).level, 2.0);
+        assert!(
+            save_saturation_config(&installed, "saturation", &SaturationConfig { level: 9.0 })
+                .is_err()
+        );
         assert!(!max_render_on(&installed));
         fs::write(
             installed.join(DIR).join("max_render.amod"),

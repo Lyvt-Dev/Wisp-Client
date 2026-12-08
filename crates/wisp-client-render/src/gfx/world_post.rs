@@ -94,6 +94,11 @@ pub struct Post {
     sampler: wgpu::Sampler,
     copy: wgpu::RenderPipeline,
     fxaa: wgpu::RenderPipeline,
+    /// `copy` and `fxaa` through the Saturation module (`crate::saturation`).
+    copy_grade: wgpu::RenderPipeline,
+    fxaa_grade: wgpu::RenderPipeline,
+    /// `world_post.wgsl`'s `grade`.
+    grade: wgpu::Buffer,
     format: wgpu::TextureFormat,
     /// World resolution relative to the window (0.5..=2.0).
     pub scale: f32,
@@ -141,9 +146,26 @@ impl Post {
                     ty: wgpu::BindingType::Sampler(wgpu::SamplerBindingType::Filtering),
                     count: None,
                 },
+                // The Saturation module's level (`world_post.wgsl`'s `grade`).
+                wgpu::BindGroupLayoutEntry {
+                    binding: 5,
+                    visibility: wgpu::ShaderStages::FRAGMENT,
+                    ty: wgpu::BindingType::Buffer {
+                        ty: wgpu::BufferBindingType::Uniform,
+                        has_dynamic_offset: false,
+                        min_binding_size: None,
+                    },
+                    count: None,
+                },
             ],
         });
-        let texture = |binding, sample_type| wgpu::BindGroupLayoutEntry {
+        let grade = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("Wisp saturation"),
+            size: 16,
+            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false,
+        });
+        let texture =|binding, sample_type| wgpu::BindGroupLayoutEntry {
             binding,
             visibility: wgpu::ShaderStages::FRAGMENT,
             ty: wgpu::BindingType::Texture {
@@ -278,6 +300,9 @@ impl Post {
         Self {
             copy: pipeline("fs_copy", &pipeline_layout, format),
             fxaa: pipeline("fs_fxaa", &pipeline_layout, format),
+            copy_grade: pipeline("fs_copy_grade", &pipeline_layout, format),
+            fxaa_grade: pipeline("fs_fxaa_grade", &pipeline_layout, format),
+            grade,
             layout,
             sampler,
             format,
@@ -562,6 +587,10 @@ impl Post {
                     binding: 1,
                     resource: wgpu::BindingResource::Sampler(&self.sampler),
                 },
+                wgpu::BindGroupEntry {
+                    binding: 5,
+                    resource: self.grade.as_entire_binding(),
+                },
             ],
         })
     }
@@ -576,12 +605,18 @@ impl Post {
     ) {
         let Some(target) = &self.target else { return };
         let lens = target.lens.as_ref().filter(|_| self.lens_on);
+        // Only here: `finish_with` also copies what isn't a picture (frame generation's motion).
+        let grade = crate::saturation::active();
+        if grade {
+            let level = crate::saturation::level();
+            queue.write_buffer(&self.grade, 0, bytemuck::cast_slice(&[level, 0.0, 0.0, 0.0]));
+        }
         let Some(taa) = target.taa.as_ref().filter(|_| self.taa_previous.is_some()) else {
-            self.draw(encoder, screen, &target.group, lens, timing.as_deref_mut());
+            self.draw(encoder, screen, &target.group, lens, grade, timing.as_deref_mut());
             return;
         };
         let Some(res) = &self.taa_resources else {
-            self.draw(encoder, screen, &target.group, lens, timing.as_deref_mut());
+            self.draw(encoder, screen, &target.group, lens, grade, timing.as_deref_mut());
             return;
         };
         let i = (self.taa_frame % 2) as usize;
@@ -605,7 +640,7 @@ impl Post {
         pass.set_bind_group(0, &taa.resolve[i], &[]);
         pass.draw(0..3, 0..1);
         drop(pass);
-        self.draw(encoder, screen, &taa.show[i], lens, timing);
+        self.draw(encoder, screen, &taa.show[i], lens, grade, timing);
     }
 
     /// Draw what `group` binds (`bind`) onto `screen`.
@@ -616,16 +651,18 @@ impl Post {
         group: &wgpu::BindGroup,
         timing: Option<&mut super::pack_timing::PassTiming>,
     ) {
-        self.draw(encoder, screen, group, None, timing);
+        self.draw(encoder, screen, group, None, false, timing);
     }
 
-    /// `finish_with`, through the black hole when `lens` (its group 1) is given.
+    /// `finish_with`, through the black hole when `lens` (its group 1) is given, and the
+    /// Saturation module when `grade`.
     fn draw(
         &self,
         encoder: &mut wgpu::CommandEncoder,
         screen: &wgpu::TextureView,
         group: &wgpu::BindGroup,
         lens: Option<&wgpu::BindGroup>,
+        grade: bool,
         timing: Option<&mut super::pack_timing::PassTiming>,
     ) {
         let attachments = [Some(wgpu::RenderPassColorAttachment {
@@ -648,10 +685,11 @@ impl Post {
                 pass.set_pipeline(&res.pipeline);
                 pass.set_bind_group(1, lens, &[]);
             }
-            _ => pass.set_pipeline(if self.antialias {
-                &self.fxaa
-            } else {
-                &self.copy
+            _ => pass.set_pipeline(match (self.antialias, grade) {
+                (true, true) => &self.fxaa_grade,
+                (true, false) => &self.fxaa,
+                (false, true) => &self.copy_grade,
+                (false, false) => &self.copy,
             }),
         }
         pass.set_bind_group(0, group, &[]);

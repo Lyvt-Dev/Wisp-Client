@@ -8924,7 +8924,7 @@ impl Renderer {
         let scaled = self.world_post.prepare(
             &self.device,
             [self.config.width, self.config.height],
-            pack_reads_world || fg || self.world_post.lens_on(),
+            pack_reads_world || fg || self.world_post.lens_on() || crate::saturation::active(),
         );
         let (world_view, world_depth) = match &scaled {
             Some((color, depth)) => (color, depth),

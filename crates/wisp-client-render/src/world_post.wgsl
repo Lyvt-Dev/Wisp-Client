@@ -17,9 +17,33 @@ struct PostOut {
     return out;
 }
 
-@fragment fn fs_copy(in: PostOut) -> @location(0) vec4<f32> {
+// The Saturation client module (saturation.rs): x is the level, 0 grey, 1 unchanged.
+@group(0) @binding(5) var<uniform> grade: vec4<f32>;
+
+fn saturated(c: vec4<f32>) -> vec4<f32> {
+    let l = dot(c.rgb, vec3(0.2126, 0.7152, 0.0722));
+    return vec4(max(mix(vec3(l), c.rgb, grade.x), vec3(0.0)), c.a);
+}
+
+fn world_color(uv: vec2<f32>) -> vec4<f32> {
     // The alpha carries the emissive mark through to HDR output (hdr.wgsl).
-    return textureSampleLevel(world, world_sampler, in.uv, 0.0);
+    return textureSampleLevel(world, world_sampler, uv, 0.0);
+}
+
+@fragment fn fs_copy(in: PostOut) -> @location(0) vec4<f32> {
+    return world_color(in.uv);
+}
+
+@fragment fn fs_copy_grade(in: PostOut) -> @location(0) vec4<f32> {
+    return saturated(world_color(in.uv));
+}
+
+@fragment fn fs_fxaa(in: PostOut) -> @location(0) vec4<f32> {
+    return fxaa(in);
+}
+
+@fragment fn fs_fxaa_grade(in: PostOut) -> @location(0) vec4<f32> {
+    return saturated(fxaa(in));
 }
 
 fn luma(c: vec3<f32>) -> f32 {
@@ -27,7 +51,7 @@ fn luma(c: vec3<f32>) -> f32 {
 }
 
 // FXAA 3.11 (console quality): blend along the local edge direction.
-@fragment fn fs_fxaa(in: PostOut) -> @location(0) vec4<f32> {
+fn fxaa(in: PostOut) -> vec4<f32> {
     let texel = 1.0 / vec2<f32>(textureDimensions(world));
     let centre = textureSampleLevel(world, world_sampler, in.uv, 0.0);
     let rgb_m = centre.rgb;

@@ -118,6 +118,7 @@ mod dispenser;
 mod dragon;
 mod dynamic_lights;
 mod head_glow;
+mod saturation;
 mod emotes;
 mod enchant_effects;
 mod end;
@@ -3087,6 +3088,8 @@ struct Game<'a> {
     voicechat: voicechat::Voice,
     /// The instance has the voice chat client module on.
     voicechat_module: bool,
+    /// The instance has the Saturation client module (`game/saturation.rs`).
+    saturation_module: Option<saturation::SaturationModule>,
     /// The system clipboard (`KeyboardHandler.clipboardManager`).
     clipboard: wisp_client::clipboard::SystemClipboard,
     /// Select All in the append-only text fields.
@@ -15940,6 +15943,7 @@ impl Game<'_> {
         let g = self.debug_gizmos(alpha as f32, camera.to_array());
         lines.extend(g.lines);
         self.head_glow_lines(camera, &mut lines);
+        self.apply_saturation();
         let on_top = g.on_top;
         let colored_lights = if self.title.is_none() {
             self.native_frame_visuals(camera, alpha, &mut lines)
@@ -19555,6 +19559,7 @@ impl<'a> Game<'a> {
             emotes: Default::default(),
             voicechat: Default::default(),
             voicechat_module: false,
+            saturation_module: None,
             clipboard: Default::default(),
             text_selection: Default::default(),
             saved_for_exit: false,

@@ -85,6 +85,7 @@ pub mod post_glsl;
 pub mod potent_sulfur;
 pub mod preedit;
 pub mod providers;
+pub mod saturation;
 pub mod screen_draw;
 pub mod screen_effects;
 pub mod sculk;

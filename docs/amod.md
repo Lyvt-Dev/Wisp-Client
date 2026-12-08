@@ -42,6 +42,14 @@ brightness with a depth-tested outline and light their surroundings (`head_glow.
 `wisp-client-render` and the game). `[head_glow]` sets `color`, `light` and `outline`.
 Source: `mods/wisp-mods/head_glow/`.
 
+## Saturation
+
+`module = "saturation"`, `capabilities = ["color-saturation"]`: the world post pass scales the
+world's colour saturation under the hand and HUD (`saturation.rs` in `wisp-client-render` and
+the game; not under a shader pack). `[saturation]` sets the starting `level`, 0.0 (grey) to 3.0;
+**Options > Mods > Saturation > Settings** changes it in steps of 10% and saves it in
+`wisp-mods/.wisp-mod-data/<id>/saturation.json`. Source: `mods/wisp-mods/saturation/`.
+
 ## Package format, API 1
 
 A client `.amod` is a ZIP containing exactly one UTF-8 `wisp-client-mod.toml`:

@@ -2953,6 +2953,7 @@ impl Game<'_> {
             });
         }
         self.voicechat_mod(mods);
+        self.saturation_mod(mods);
         mod_api::dispatch_mods(self, mod_api::mods(), mods);
     }
     /// The buttons of mod `mod_id`'s settings page, under its keys: push
@@ -2961,12 +2962,14 @@ impl Game<'_> {
     pub(super) fn native_settings(&mut self, mod_id: &str, buttons: &mut Vec<String>) {
         self.amod_settings(mod_id, buttons);
         self.voicechat_settings(mod_id, buttons);
+        self.saturation_settings(mod_id, buttons);
         mod_api::dispatch_settings(self, mod_api::mods(), mod_id, buttons);
     }
     /// Button `button` of mod `mod_id`'s settings page was clicked.
     pub(super) fn native_settings_click(&mut self, mod_id: &str, button: usize) {
         self.amod_settings_click(mod_id, button);
         self.voicechat_settings_click(mod_id, button);
+        self.saturation_settings_click(mod_id, button);
         mod_api::dispatch_settings_click(self, mod_api::mods(), mod_id, button);
     }
     /// The player did `event` on mod `mod_id`'s panel (`native_panel_items`):

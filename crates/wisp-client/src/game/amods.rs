@@ -17,6 +17,7 @@ impl Game<'_> {
         self.voicechat_module = false;
         let mut max_render = false;
         let mut head_glow = None;
+        self.saturation_module = None;
         for path in paths {
             match Definition::read(&path) {
                 // Voice chat runs on its own (`game/voicechat.rs`): the zoom state is the rest's.
@@ -41,6 +42,15 @@ impl Game<'_> {
                         });
                     }
                 }
+                // Saturation: the world post pass (`game/saturation.rs`). Kept while switched
+                // off in Options > Mods, so that it can be switched on there again.
+                Ok(definition) if definition.is_saturation() => {
+                    if amod::enabled(&game, &definition.id) && self.saturation_module.is_none() {
+                        let config = amod::saturation_config(&game, &definition);
+                        self.saturation_module =
+                            Some(super::saturation::SaturationModule { definition, config });
+                    }
+                }
                 Ok(definition)
                     if !self
                         .mods
@@ -56,6 +66,7 @@ impl Game<'_> {
             }
         }
         wisp_client::head_glow::set(head_glow);
+        self.apply_saturation();
         wisp_client::options_file::set_unlimited_render_distance(max_render);
         let max = wisp_client::options_file::render_distance_max();
         if self.settings.render_distance > max {

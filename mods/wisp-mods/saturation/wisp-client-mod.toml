@@ -1,0 +1,11 @@
+format = "wisp-client-mod"
+api = 1
+id = "saturation"
+name = "Saturation"
+version = "1.0.0"
+description = "Adjusts the world's colour saturation: from grey (0%) through normal (100%) to vivid (300%). Change it in Options > Mods > Saturation."
+module = "saturation"
+capabilities = ["color-saturation"]
+
+[saturation]
+level = 1.3
