@@ -192,13 +192,13 @@ impl Launcher {
             return;
         }
         self.picking = true;
-        self.status = tr("Choose your Wisp executable.");
+        self.status = tr("Choose your Coconut executable.");
         cx.notify();
         let binary = cx.prompt_for_paths(PathPromptOptions {
             files: true,
             directories: false,
             multiple: false,
-            prompt: Some(tr("Choose Wisp executable").into()),
+            prompt: Some(tr("Choose Coconut executable").into()),
         });
         cx.spawn(async move |this, cx| {
             let result: wisp_launcher::Result<Option<Profile>> = async {
@@ -425,7 +425,7 @@ impl Launcher {
                     .child(
                         profile
                             .map(|p| text(p.name.clone()))
-                            .unwrap_or_else(|| text(tr("Wisp"))),
+                            .unwrap_or_else(|| text(tr("Coconut Client"))),
                     ),
             )
             .child(
@@ -436,7 +436,7 @@ impl Launcher {
                     } else if profile.is_some() {
                         "Ready for your next session"
                     } else {
-                        "Add your local Wisp build to get started."
+                        "Add your local Coconut build to get started."
                     })),
             )
             .child(
@@ -604,7 +604,7 @@ impl Launcher {
         } else {
             content=content.child(crate::glass::plate(18.).p_6().flex().flex_col().gap_3()
                 .child(div().font_weight(FontWeight::SEMIBOLD).child(tr("Bring your own build")))
-                .child(div().text_color(rgb(MUTED)).line_height(px(22.)).child(tr("Choose your Wisp executable, prepared resources and a game folder. Everything stays on your computer."))));
+                .child(div().text_color(rgb(MUTED)).line_height(px(22.)).child(tr("Choose your Coconut executable, prepared resources and a game folder. Everything stays on your computer."))));
         }
         content
     }
@@ -661,7 +661,7 @@ impl Render for Launcher {
                                     .flex_none()
                                     .text_size(px(22.))
                                     .font_weight(FontWeight::SEMIBOLD)
-                                    .child(tr("Wisp")),
+                                    .child(tr("Coconut Client")),
                             )
                             .child(
                                 crate::glass::plate(16.).p_1().flex().gap_1().children(
@@ -743,7 +743,7 @@ impl Render for Launcher {
                             .text_color(rgb(MUTED))
                             .child(text(format!(
                                 "{} {}",
-                                tr("Wisp Client"),
+                                tr("Coconut Client"),
                                 env!("CARGO_PKG_VERSION")
                             )))
                             .child(tr("Enter to play     Ctrl+O to add a build")),
@@ -783,7 +783,7 @@ pub fn run(home: PathBuf, settings: Settings) {
                     window_min_size: Some(size(px(960.), px(640.))),
                     app_id: Some("wisp-local-launcher".into()),
                     titlebar: Some(TitlebarOptions {
-                        title: Some(tr("Wisp Client").into()),
+                        title: Some(tr("Coconut Client").into()),
                         ..Default::default()
                     }),
                     ..Default::default()

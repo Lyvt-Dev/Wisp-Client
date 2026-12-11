@@ -267,7 +267,7 @@ impl Launcher {
             )
         };
         self.shop.busy = true;
-        self.shop.notice = Some((tr("Asking the Wisp server…"), false));
+        self.shop.notice = Some((tr("Asking the Coconut server…"), false));
         self.friends_send(command);
         cx.notify();
     }
@@ -370,7 +370,7 @@ impl Launcher {
             .on_click(cx.listener(|this, _, _, cx| {
                 this.shop.notice = Some((
                     trf(
-                        "Wisp Coins are earned, never sold: you get {daily} each day you open Wisp.",
+                        "Coconut Coins are earned, never sold: you get {daily} each day you open Coconut.",
                         &[("daily", &shop::DAILY.to_string())],
                     ),
                     false,
@@ -445,7 +445,7 @@ impl Launcher {
                 )
                 .child(small("shop-creator-clear", "Remove").on_click(cx.listener(
                     |this, _, _, cx| {
-                        this.shop.notice = Some((tr("Asking the Wisp server…"), false));
+                        this.shop.notice = Some((tr("Asking the Coconut server…"), false));
                         this.friends_send(FriendCmd::Support(None));
                         cx.notify();
                     },
@@ -459,7 +459,7 @@ impl Launcher {
                             return;
                         }
                         this.creator_input.update(cx, |input, cx| input.set("", cx));
-                        this.shop.notice = Some((tr("Asking the Wisp server…"), false));
+                        this.shop.notice = Some((tr("Asking the Coconut server…"), false));
                         this.friends_send(FriendCmd::Support(Some(code)));
                         cx.notify();
                     },

@@ -75,7 +75,7 @@ pub fn whereabouts(f: &Friend) -> String {
             "{} {s}",
             lang::get_or("wisp.menu.friends.playing_on", "Playing on")
         ),
-        (None, true) => lang::get_or("wisp.menu.friends.playing", "Playing Wisp"),
+        (None, true) => lang::get_or("wisp.menu.friends.playing", "Playing Coconut Client"),
         (None, false) => lang::get_or("wisp.menu.friends.launcher", "Online in the launcher"),
     }
 }
@@ -539,7 +539,7 @@ mod tests {
         };
         assert!(whereabouts(&f).ends_with("zedix.de"));
         f.server = None;
-        assert!(whereabouts(&f).contains("Wisp"));
+        assert!(whereabouts(&f).contains("Coconut"));
         assert!(last_seen(0).contains("Offline") || !last_seen(0).is_empty());
     }
 }

@@ -50,7 +50,7 @@ impl Launcher {
             ),
             Page::Mods => (
                 "Mods",
-                "Install and configure Wisp .amod client modules for this instance.",
+                "Install and configure Coconut .amod client modules for this instance.",
                 "puzzle",
             ),
             Page::Settings => (
@@ -59,7 +59,7 @@ impl Launcher {
                 "settings",
             ),
             _ => (
-                "About Wisp",
+                "About Coconut Client",
                 "Minecraft in Rust. Your worlds stay local.",
                 "spark",
             ),
@@ -166,7 +166,7 @@ impl Launcher {
             );
         }
         if self.settings.profiles.is_empty() {
-            content=content.child(panel().p_6().child(quiet("Choose New instance or Install & play. Wisp downloads and prepares the required Minecraft files, then starts the bundled Rust game.")));
+            content=content.child(panel().p_6().child(quiet("Choose New instance or Install & play. Coconut downloads and prepares the required Minecraft files, then starts the bundled Rust game.")));
         }
         if self.settings.current().is_some() {
             content = content.child(
@@ -194,7 +194,7 @@ impl Launcher {
         let mut content=div().flex().flex_col().gap_4()
             .child(panel().p_6().flex().flex_col().gap_4()
                 .child(div().text_lg().font_weight(FontWeight::SEMIBOLD).child(trf("Minecraft {version} · native Rust engine",&[("version",engine::version())])))
-                .child(quiet("The Rust game is already included. Wisp downloads the required Minecraft files and preparation runtime automatically, creates your instance, and starts the game."))
+                .child(quiet("The Rust game is already included. Coconut downloads the required Minecraft files and preparation runtime automatically, creates your instance, and starts the game."))
                 .child(quiet("Sign in with a Microsoft account that owns Minecraft: Java Edition. Downloads are verified and can resume after interruption. Gameplay runs in Rust."))
                 .child(div().flex().gap_3()
                     .child(button("setup-start",if self.setup_busy {"Installing…"}else{"Install & play"},"download")
@@ -323,7 +323,7 @@ impl Launcher {
                                 div()
                                     .text_size(px(40. * s))
                                     .font_weight(FontWeight::SEMIBOLD)
-                                    .child(trf("Wisp {version}", &[("version", env!("CARGO_PKG_VERSION"))])),
+                                    .child(trf("Coconut {version}", &[("version", env!("CARGO_PKG_VERSION"))])),
                             )
                             .child(
                                 div()
@@ -345,7 +345,7 @@ impl Launcher {
                 div()
                     .flex()
                     .gap(px(14. * s))
-                    .child(fact("cart", "Store", "Cosmetics for the coins you earn by playing. The Wisp Founders Cape is free for Wisp's first players."))
+                    .child(fact("cart", "Store", "Cosmetics for the coins you earn by playing. The Coconut Founders Cape is free for Coconut's first players."))
                     .child(fact("user", "Microsoft sign-in", "Sign in with the account that owns Minecraft; switch between several."))
                     .child(fact("gear", "Make it yours", "Your own background pictures and the interface size in Settings, Appearance.")),
             )

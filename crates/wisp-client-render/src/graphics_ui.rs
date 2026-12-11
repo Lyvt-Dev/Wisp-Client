@@ -1689,7 +1689,7 @@ impl GraphicsUi {
     ) {
         let (x, y) = (cols.side_x, cols.side_y);
         style::fill(batch, atlas, [x, y + 2.0, 6.0, 6.0], style::ACCENT);
-        let wisp = Text::literal("Wisp");
+        let wisp = Text::literal("Coconut");
         batch.text_styled(atlas, &wisp, x + 10.0, y, style::WHITE, true);
         let title = Text::literal(lang::get("Graphics"));
         batch.text_styled(atlas, &title, x, y + 10.0, style::MUTED, true);

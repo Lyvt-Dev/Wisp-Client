@@ -29,7 +29,7 @@ mod scene;
 mod sky;
 
 #[derive(Parser)]
-#[command(version, about = "Wisp launcher for the Rust Minecraft engine")]
+#[command(version, about = "Coconut launcher for the Rust Minecraft engine")]
 struct Cli {
     #[command(subcommand)]
     command: Option<Action>,

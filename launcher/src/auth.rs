@@ -15,7 +15,7 @@ pub use storage::{accounts, for_game, remove, save, saved, sign_out, switch};
 const SCOPE: &str = "XboxLive.signin offline_access";
 // Wisp's owner-provided public app registration; this is not a credential.
 const DEFAULT_CLIENT_ID: &str = "7a968ec3-4976-49b6-980f-4dcb76b3a95e";
-pub const NOT_CONFIGURED: &str = "Microsoft sign-in is not configured for this Wisp build. See the Microsoft sign-in setup guide.";
+pub const NOT_CONFIGURED: &str = "Microsoft sign-in is not configured for this Coconut build. See the Microsoft sign-in setup guide.";
 /// What every Play says while no account in the launcher owns the game.
 pub const NEEDS_OWNER: &str =
     "Sign in with a Microsoft account that owns Minecraft: Java Edition to play";

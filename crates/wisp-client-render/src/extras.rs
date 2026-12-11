@@ -1335,9 +1335,9 @@ impl Item {
             }
             Item::HudEditor => crate::lang::get_or("wisp.extras.hud_editor.open", "Open..."),
             Item::MenuStyle => match e.menu_style {
-                MenuStyle::Wisp => crate::lang::get_or("wisp.extras.menu_style.wisp", "Wisp"),
+                MenuStyle::Wisp => crate::lang::get_or("wisp.extras.menu_style.wisp", "Coconut"),
                 MenuStyle::Christmas => {
-                    crate::lang::get_or("wisp.extras.menu_style.christmas", "Wisp Christmas")
+                    crate::lang::get_or("wisp.extras.menu_style.christmas", "Coconut Christmas")
                 }
                 MenuStyle::Minecraft => {
                     crate::lang::get_or("wisp.extras.menu_style.minecraft", "Minecraft")
@@ -1510,7 +1510,7 @@ hudInfoPos:x",
     fn menu_style_cycles_wisp_christmas_minecraft() {
         let mut e = Extras::default();
         assert_eq!(e.menu_style, MenuStyle::Wisp);
-        assert_eq!(Item::MenuStyle.value(&e), "Wisp");
+        assert_eq!(Item::MenuStyle.value(&e), "Coconut");
         Item::MenuStyle.cycle(&mut e, false);
         assert_eq!(e.menu_style, MenuStyle::Christmas);
         assert_eq!(Item::MenuStyle.value(&e), "Wisp Christmas");

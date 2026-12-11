@@ -71,13 +71,13 @@ impl Section {
     }
     fn summary(self) -> &'static str {
         match self {
-            Self::General => "What Wisp does when it opens and when the game starts.",
+            Self::General => "What Coconut does when it opens and when the game starts.",
             Self::Game => "How the game window opens and what it starts with.",
             Self::Appearance => "Colours, background, banner and layout of the launcher.",
-            Self::Cosmetics => "What you show other Wisp players, and what you see of theirs.",
+            Self::Cosmetics => "What you show other Coconut players, and what you see of theirs.",
             Self::Accounts => "Your Microsoft account and how each instance signs in.",
-            Self::Phone => "Play Wisp on your Android phone with this PC's game files.",
-            Self::Storage => "Where Wisp keeps its files, and how much room they take.",
+            Self::Phone => "Play Coconut on your Android phone with this PC's game files.",
+            Self::Storage => "Where Coconut keeps its files, and how much room they take.",
             Self::About => "Versions, licenses and where to get help.",
         }
     }
@@ -348,7 +348,7 @@ impl Launcher {
                 ("Back to Home", Page::Home),
                 "Settings",
                 &trf(
-                    "Wisp {version}. Changes save as you make them.",
+                    "Coconut {version}. Changes save as you make them.",
                     &[("version", env!("CARGO_PKG_VERSION"))],
                 ),
                 None,
@@ -431,27 +431,27 @@ impl Launcher {
             .child(heading("Launching", s))
             .child(row(
                 "When the game starts",
-                "Keep Wisp open, tuck it into the taskbar, or close it. The game keeps running either way.",
+                "Keep Coconut open, tuck it into the taskbar, or close it. The game keeps running either way.",
                 after,
                 s,
             ))
             .child(heading("Startup", s))
             .child(row(
                 "Open on",
-                "The page Wisp shows when it starts.",
+                "The page Coconut shows when it starts.",
                 start,
                 s,
             ))
             .child(heading("Updates", s))
             .child(row(
                 "Update automatically",
-                "Download new Wisp Client versions in the background and install them once no game is running.",
+                "Download new Coconut Client versions in the background and install them once no game is running.",
                 switch("auto-update", p.auto_update, s).on_click(cx.listener(|this, _, _, cx| {
                     this.set_prefs(|p| p.auto_update = !p.auto_update, cx)
                 })),
                 s,
             ))
-            .child(heading("Wisp server", s))
+            .child(heading("Coconut server", s))
             .child(row(
                 "Server address",
                 "The Wisp server for friends and shared cosmetics, like https://wisp.example.com. Empty: the one built into this launcher. The game uses it too.",
@@ -787,7 +787,7 @@ impl Launcher {
             .child(heading("Home", s))
             .child(row(
                 "Background pictures",
-                "Put your own pictures (PNG or JPG) in this folder: they take turns behind the launcher and on the instance cards. Without any, Wisp shows your newest screenshot or the title screen of your Minecraft.",
+                "Put your own pictures (PNG or JPG) in this folder: they show on the instance cards. Without any, the cards show your newest screenshot or the title screen of your Minecraft.",
                 div()
                     .id("open-backgrounds")
                     .flex_none()
@@ -818,7 +818,7 @@ impl Launcher {
             .child(heading("Layout", s))
             .child(row(
                 "Interface size",
-                "Make everything in Wisp larger or smaller. It still fits itself to the window.",
+                "Make everything in Coconut larger or smaller. It still fits itself to the window.",
                 size,
                 s,
             ))
@@ -894,7 +894,7 @@ impl Launcher {
                             .line_height(px(20. * s))
                             .child(if online {
                                 trf(
-                                    "Online: other Wisp players see the {n} items you wear and your emotes, on any server. Sign in with Microsoft to share them.",
+                                    "Online: other Coconut players see the {n} items you wear and your emotes, on any server. Sign in with Microsoft to share them.",
                                     &[("n", &worn.to_string())],
                                 )
                             } else {
@@ -905,7 +905,7 @@ impl Launcher {
             .child(heading("You", s))
             .child(row(
                 "Show my cosmetics",
-                "Other Wisp players see what you wear. Off, everyone sees you without them, you included.",
+                "Other Coconut players see what you wear. Off, everyone sees you without them, you included.",
                 switch("show-mine", p.show_mine, s).on_click(cx.listener(|this, _, _, cx| {
                     this.set_prefs(|p| p.show_mine = !p.show_mine, cx)
                 })),
@@ -922,7 +922,7 @@ impl Launcher {
             .child(heading("Other players", s))
             .child(row(
                 "Their cosmetics",
-                "What you see on other Wisp players. Hidden, the game never asks what they wear.",
+                "What you see on other Coconut players. Hidden, the game never asks what they wear.",
                 others,
                 s,
             ))
@@ -999,9 +999,9 @@ impl Launcher {
             .child(row(
                 "Sign-in storage",
                 if cfg!(windows) {
-                    "Saved sign-ins are encrypted for your Windows user. Your password never goes through Wisp."
+                    "Saved sign-ins are encrypted for your Windows user. Your password never goes through Coconut."
                 } else {
-                    "Sign-ins last until Wisp closes. Tokens are never saved in plain text."
+                    "Sign-ins last until Coconut closes. Tokens are never saved in plain text."
                 },
                 icon("shield-check", accent_tone(ACCENT)),
                 s,
@@ -1102,10 +1102,10 @@ impl Launcher {
         let mut page = div()
             .flex()
             .flex_col()
-            .child(heading("Wisp on your phone", s))
+            .child(heading("Coconut on your phone", s))
             .child(row(
                 "Connect a phone",
-                "The Wisp app for Android plays with the game files this PC prepared from your Minecraft. Open the app on your phone, choose Get them from my PC, and type the code shown here. Both need the same Wi-Fi; about 800 MB are copied. If Windows asks, allow Wisp on private networks.",
+                "The Coconut app for Android plays with the game files this PC prepared from your Minecraft. Open the app on your phone, choose Get them from my PC, and type the code shown here. Both need the same Wi-Fi; about 800 MB are copied. If Windows asks, allow Coconut on private networks.",
                 toggle,
                 s,
             ));
@@ -1191,7 +1191,7 @@ impl Launcher {
             .flex_col()
             .child(heading("Versions", s))
             .child(row(
-                "Wisp launcher",
+                "Coconut launcher",
                 "The launcher you are using.",
                 badge(env!("CARGO_PKG_VERSION"), s, true),
                 s,
@@ -1227,7 +1227,7 @@ impl Launcher {
             ))
             .child(row(
                 "Licenses",
-                "Wisp is MIT licensed. Original notices ship with the installer. Your worlds stay on this computer.",
+                "Coconut is MIT licensed. Original notices ship with the installer. Your worlds stay on this computer.",
                 icon("shield-check", accent_tone(ACCENT)),
                 s,
             ))

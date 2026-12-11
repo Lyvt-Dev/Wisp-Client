@@ -63,7 +63,7 @@ fn about(key: &str) -> (Category, &'static str) {
         "smart_f3" => (Hud, "A shorter, tidier F3 debug screen."),
         "shulker_preview" => (Utility, "See a shulker box's contents in its tooltip."),
         "armor_status" => (Hud, "Your armour and its durability on screen."),
-        "mod_menu" => (Utility, "Right Shift opens the Wisp mod menu in game."),
+        "mod_menu" => (Utility, "Right Shift opens the Coconut mod menu in game."),
         "fast_items" => (Visual, "Dropped items drawn as one model, for more FPS."),
         "hitboxes" => (Combat, "Outlines around mobs and players."),
         "wisp_hud" => (Hud, "Glass panels with sunset accents for the HUD."),
@@ -260,7 +260,7 @@ impl Launcher {
                             .gap(px(6. * s))
                             .text_size(px(13. * s))
                             .text_color(rgb(0xa9abb3))
-                            .child(tr("by Wisp"))
+                            .child(tr("by Coconut"))
                             .child(icon("check-circle", 0x3ccf6a).size(px(13. * s))),
                     )
                     .child(
@@ -580,7 +580,7 @@ impl Launcher {
                         div()
                             .text_size(px(20. * s))
                             .font_weight(FontWeight::SEMIBOLD)
-                            .child(tr("Wisp modules")),
+                            .child(tr("Coconut modules")),
                     )
                     .child(
                         div()
@@ -878,7 +878,7 @@ impl Launcher {
                 ("Back to Instances", Page::Instances),
                 "Browse Mods",
                 &trf(
-                    "{on} of {all} Wisp features are on. Changes apply when Minecraft starts.",
+                    "{on} of {all} Coconut features are on. Changes apply when Minecraft starts.",
                     &[
                         ("on", &enabled.to_string()),
                         ("all", &features.len().to_string()),
@@ -945,7 +945,7 @@ impl Launcher {
             files: true,
             directories: false,
             multiple: false,
-            prompt: Some(tr("Choose an Wisp .amod file").into()),
+            prompt: Some(tr("Choose a Coconut .amod file").into()),
         });
         cx.spawn(async move |this, cx| {
             let picked: wisp_launcher::Result<Option<PathBuf>> =

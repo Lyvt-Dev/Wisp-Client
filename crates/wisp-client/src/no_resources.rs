@@ -7,7 +7,7 @@ use crate::ui_theme::{self, Face, Ui, color};
 /// The launcher's download page.
 pub const DOWNLOAD_URL: &str = "https://github.com/Lyvt-Dev/Wisp-Client";
 
-const TITLE: &str = "Start Wisp from the launcher";
+const TITLE: &str = "Start Coconut Client from the launcher";
 const PARAGRAPHS: [&str; 3] = [
     "This is the game the Wisp launcher installs and starts. On its own it has none of \
      Minecraft's files, so it can't start.",

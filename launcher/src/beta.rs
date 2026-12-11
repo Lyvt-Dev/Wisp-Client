@@ -85,7 +85,7 @@ impl Render for Notice {
             ),
             Gate::Open => (
                 "Der Beta-Test hat begonnen!",
-                "Schließe dieses Fenster und starte den Wisp Launcher neu, um mitzuspielen.",
+                "Schließe dieses Fenster und starte den Coconut Launcher neu, um mitzuspielen.",
                 None,
             ),
             Gate::After => (
@@ -149,7 +149,7 @@ pub fn open_notice(cx: &mut App) {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 app_id: Some("wisp-launcher".into()),
                 titlebar: Some(TitlebarOptions {
-                    title: Some("Wisp Client Beta".into()),
+                    title: Some("Coconut Client Beta".into()),
                     ..Default::default()
                 }),
                 ..Default::default()

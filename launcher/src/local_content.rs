@@ -146,7 +146,7 @@ pub fn set_pack_enabled(game: &Path, file: &str, on: bool) -> Result<(), String>
     let mut list = match pack_list(&text) {
         Some(list) => list,
         None if !has_line => vec!["vanilla".to_owned()],
-        None => return Err("options.txt has a resourcePacks line Wisp can't read.".into()),
+        None => return Err("options.txt has a resourcePacks line Coconut can't read.".into()),
     };
     let entry = format!("file/{file}");
     list.retain(|p| *p != entry);

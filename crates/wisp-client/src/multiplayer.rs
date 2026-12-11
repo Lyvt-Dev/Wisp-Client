@@ -339,8 +339,8 @@ pub fn save_server_icon(saves: &Path, address: &str, png: &[u8]) {
 
 /// The featured server (the owner's choice): always in the list, kept on top, and neither
 /// edited nor deleted from the multiplayer screen.
-pub const FEATURED_NAME: &str = "Zedix.de";
-pub const FEATURED_ADDRESS: &str = "zedix.de";
+pub const FEATURED_NAME: &str = "HanamiSMP";
+pub const FEATURED_ADDRESS: &str = "cavefight.de";
 
 /// Whether `ip` is the featured server (any case, a trailing dot or the default port).
 pub fn is_featured(ip: &str) -> bool {
@@ -2243,7 +2243,7 @@ mod tests {
         let file = servers_file(&saves);
         let list = vec![
             ServerEntry::new("Mine", "play.example.net"),
-            ServerEntry::new("Zedix", "Zedix.de:25565"),
+            ServerEntry::new("Hanami", "CaveFight.de:25565"),
         ];
         servers::save(&file, &list).unwrap();
         let mut screen = Screen::open(&saves);
@@ -2267,7 +2267,7 @@ mod tests {
         assert_eq!(loaded.len(), 2);
         assert_eq!(loaded[0].ip, FEATURED_ADDRESS);
         assert_eq!(loaded[0].name, FEATURED_NAME);
-        assert!(!is_featured("zedix.de.evil.com"));
+        assert!(!is_featured("cavefight.de.evil.com"));
         std::fs::remove_dir_all(dir).unwrap();
     }
 

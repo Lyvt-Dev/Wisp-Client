@@ -7,8 +7,8 @@ use std::time::{Duration, Instant};
 
 /// The featured server (the owner's choice), shown pinned on Home and Servers; the game keeps it
 /// on top of its own list and doesn't let it be edited or deleted.
-pub const FEATURED_NAME: &str = "Zedix.de";
-pub const FEATURED_ADDRESS: &str = "zedix.de";
+pub const FEATURED_NAME: &str = "HanamiSMP";
+pub const FEATURED_ADDRESS: &str = "cavefight.de";
 
 /// Whether `address` is the featured server (any case, a trailing dot or the default port).
 pub fn is_featured(address: &str) -> bool {
@@ -113,9 +113,31 @@ pub fn parse_status(json: &str, latency_ms: u32) -> Result<Status, String> {
     })
 }
 
+/// The game's own SRV question (the system's name servers, as JNDI asks them). Unix only: on
+/// Windows the name servers come from a crate the launcher doesn't carry.
+#[cfg(unix)]
+#[path = "../../crates/wisp-protocol/src/resolver/dns.rs"]
+mod dns;
+
+/// Where `host:port` leads, as the game finds it: the `_minecraft._tcp` SRV target when the port
+/// is the default and the host a name (so a server behind an SRV record answers the ping too).
+fn srv_redirect(host: String, port: u16) -> (String, u16) {
+    #[cfg(unix)]
+    if port == 25565 && host.parse::<std::net::IpAddr>().is_err() {
+        let name = format!("_minecraft._tcp.{}.", host.trim_end_matches('.'));
+        if let Some((target, port)) =
+            dns::query_srv(&name, &dns::system_name_servers(), dns::SERVER_TIMEOUT)
+        {
+            return (target.trim_end_matches('.').to_owned(), port);
+        }
+    }
+    (host, port)
+}
+
 /// Asks the server at `address` for its status, giving up after `timeout` per step.
 pub fn ping(address: &str, timeout: Duration) -> Result<Status, String> {
     let (host, port) = split_address(address);
+    let (host, port) = srv_redirect(host, port);
     let target = (host.as_str(), port)
         .to_socket_addrs()
         .map_err(|e| e.to_string())?
@@ -161,10 +183,10 @@ mod tests {
 
     #[test]
     fn the_featured_address_matches_its_spellings_only() {
-        for a in ["zedix.de", "Zedix.de", "zedix.de:25565", " zedix.de. "] {
+        for a in ["cavefight.de", "CaveFight.de", "cavefight.de:25565", " cavefight.de. "] {
             assert!(is_featured(a), "{a}");
         }
-        for a in ["zedix.de:25566", "play.zedix.de", "zedix.de.evil.com", ""] {
+        for a in ["cavefight.de:25566", "play.cavefight.de", "cavefight.de.evil.com", ""] {
             assert!(!is_featured(a), "{a}");
         }
     }

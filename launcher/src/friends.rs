@@ -47,7 +47,7 @@ pub enum Failure {
 impl Failure {
     pub fn message(&self) -> String {
         match self {
-            Self::SignIn => "Signing in to the Wisp server again.".into(),
+            Self::SignIn => "Signing in to the Coconut server again.".into(),
             Self::Message(m) => m.clone(),
         }
     }
@@ -145,18 +145,18 @@ impl Client {
         match answer {
             Ok(r) => r
                 .into_json()
-                .map_err(|e| Failure::Message(format!("The Wisp server answered oddly: {e}"))),
+                .map_err(|e| Failure::Message(format!("The Coconut server answered oddly: {e}"))),
             Err(ureq::Error::Status(401, _)) if path != "/v1/auth/finish" => Err(Failure::SignIn),
             Err(ureq::Error::Status(code, r)) => {
                 let message = r
                     .into_json::<Value>()
                     .ok()
                     .and_then(|v| v.get("error").and_then(Value::as_str).map(str::to_owned))
-                    .unwrap_or_else(|| format!("The Wisp server answered {code}."));
+                    .unwrap_or_else(|| format!("The Coconut server answered {code}."));
                 Err(Failure::Message(message))
             }
             Err(e) => Err(Failure::Message(format!(
-                "Can't reach the Wisp server: {e}"
+                "Can't reach the Coconut server: {e}"
             ))),
         }
     }
@@ -173,7 +173,7 @@ impl Client {
             .map_err(|e| e.message())?;
         let id = start["server_id"]
             .as_str()
-            .ok_or("The Wisp server sent no sign-in id.")?;
+            .ok_or("The Coconut server sent no sign-in id.")?;
         join(id)?;
         let finish = self
             .call(
@@ -185,7 +185,7 @@ impl Client {
         self.session = Some(
             finish["session"]
                 .as_str()
-                .ok_or("The Wisp server sent no session.")?
+                .ok_or("The Coconut server sent no session.")?
                 .to_owned(),
         );
         Ok(())

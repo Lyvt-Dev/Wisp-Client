@@ -55,7 +55,7 @@ impl UpdateWindow {
             ),
             Phase::Downloading(None) => (0.0, tr("Downloading…")),
             Phase::Waiting => (1.0, tr("Ready. It installs as soon as the game is closed.")),
-            Phase::Installing => (1.0, tr("Installing… Wisp Client opens again by itself.")),
+            Phase::Installing => (1.0, tr("Installing… Coconut Client opens again by itself.")),
             Phase::Failed => (
                 0.0,
                 trf(
@@ -91,7 +91,7 @@ impl Render for UpdateWindow {
                     .text_size(px(20.))
                     .font_weight(FontWeight::SEMIBOLD)
                     .child(trf(
-                        "Updating to Wisp Client {version}",
+                        "Updating to Coconut Client {version}",
                         &[("version", &self.version)],
                     )),
             )

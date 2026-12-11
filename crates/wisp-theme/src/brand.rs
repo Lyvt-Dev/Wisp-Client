@@ -1,5 +1,5 @@
 //! Original Wisp folded-A mark, shared with the application's SVG/ICO artwork.
-pub const NAME: &str = "Wisp";
+pub const NAME: &str = "Coconut";
 
 /// Convex quads in a 64-unit view box and their RGB colours.
 pub const MARK: [([[f32; 2]; 4], u32); 3] = [

@@ -136,7 +136,7 @@ impl Game<'_> {
             signed_in: self.options.session_file.is_some() || self.options.session_stdin,
             multiplayer: title.allows_multiplayer,
             version: format!(
-                "Wisp {release} \u{b7} Minecraft {}",
+                "Coconut Client {release} \u{b7} Minecraft {}",
                 wisp_core::VANILLA_VERSION
             ),
             wardrobe: Default::default(),

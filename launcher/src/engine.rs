@@ -59,7 +59,7 @@ pub fn bundled() -> Option<Bundle> {
 
 pub fn check_resources(resources: &Path) -> Result<(), String> {
     let bundle =
-        bundled().ok_or_else(|| tr("The Rust engine is missing. Install the full Wisp setup."))?;
+        bundled().ok_or_else(|| tr("The Rust engine is missing. Install the full Coconut setup."))?;
     let mut command = Command::new(bundle.preparer);
     hide_console(&mut command);
     let output = command
@@ -146,7 +146,7 @@ pub(crate) fn prepare_with_java(
     progress: &dyn Fn(Progress),
 ) -> Result<PathBuf, String> {
     let bundle =
-        bundled().ok_or_else(|| tr("The Rust engine is missing. Install the full Wisp setup."))?;
+        bundled().ok_or_else(|| tr("The Rust engine is missing. Install the full Coconut setup."))?;
     let root = home.join("engine-workspace");
     copy_tree(&bundle.kit, &root)?;
     let resources = home.join("resources").join(version());

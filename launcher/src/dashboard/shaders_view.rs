@@ -780,7 +780,7 @@ impl Launcher {
             files: true,
             directories: false,
             multiple: false,
-            prompt: Some(tr("Choose a native Wisp .hshader file").into()),
+            prompt: Some(tr("Choose a native Coconut .hshader file").into()),
         });
         cx.spawn(async move |this, cx| {
             let picked: wisp_launcher::Result<Option<PathBuf>> =

@@ -43,7 +43,7 @@ pub fn install(profile: &Profile, source: &Path) -> Result<Definition, String> {
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("amod"))
     {
-        return Err(tr("Choose an Wisp .amod file."));
+        return Err(tr("Choose a Coconut .amod file."));
     }
     let m = Definition::read(source)?;
     let bytes = std::fs::read(source).map_err(|e| e.to_string())?;

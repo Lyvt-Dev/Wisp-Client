@@ -430,7 +430,7 @@ impl Menu {
             );
             let name = fit(ui, Face::Medium, 13.0, player, SIDEBAR_W - 76.0);
             ui.text(Face::Medium, 13.0, ax + 44.0, ay - 1.0, INK, &name);
-            let client = lang::get_or("wisp.menu.client_name", "Wisp Client");
+            let client = lang::get_or("wisp.menu.client_name", "Coconut Client");
             ui.text(Face::Regular, 11.0, ax + 44.0, ay + 17.0, MUTED, &client);
         }
     }

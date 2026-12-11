@@ -562,7 +562,7 @@ impl<'a> Split<'a> {
                             }
                         }
                     }
-                    .with_title("Wisp")
+                    .with_title("Coconut Client")
                 }
             };
             let made = event_loop

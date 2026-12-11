@@ -65,7 +65,7 @@ impl Launcher {
     pub(super) fn friends_panel(&self, cx: &mut Context<Self>) -> Stateful<Div> {
         let s = self.ui_scale;
         let presence = if self.child.is_some() {
-            tr("Playing Wisp")
+            tr("Playing Coconut Client")
         } else if self.account.is_some() {
             tr("Online in launcher")
         } else {

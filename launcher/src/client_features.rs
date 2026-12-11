@@ -14,7 +14,7 @@ pub const FEATURES: &[(&str, &str)] = &[
     ("mod_menu", "Mod Menu (Right Shift)"),
     ("fast_items", "Fast Items"),
     ("hitboxes", "Hitbox"),
-    ("wisp_hud", "Wisp HUD"),
+    ("wisp_hud", "Coconut HUD"),
     ("hud_cps", "CPS"),
     ("hud_ping", "Ping"),
     ("hud_direction", "Direction"),

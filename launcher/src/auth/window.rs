@@ -18,7 +18,7 @@ pub fn run(url: &str, redirect: &str, data: PathBuf) -> ! {
     };
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
-        .with_title(crate::i18n::tr("Sign in with Microsoft · Wisp"))
+        .with_title(crate::i18n::tr("Coconut Client"))
         .with_inner_size(tao::dpi::LogicalSize::new(500.0, 680.0))
         .with_resizable(true)
         .build(&event_loop)

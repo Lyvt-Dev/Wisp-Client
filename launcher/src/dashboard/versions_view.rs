@@ -193,7 +193,7 @@ impl Launcher {
                         .font_weight(FontWeight::SEMIBOLD)
                         .child(tr("No instance yet")),
                 )
-                .child(quiet("Create one and Wisp installs Minecraft into it."))
+                .child(quiet("Create one and Coconut installs Minecraft into it."))
                 .child(
                     self.primary_button("versions-first-instance", "New instance", "plus")
                         .on_click(cx.listener(|this, _, _, cx| this.new_instance(cx))),

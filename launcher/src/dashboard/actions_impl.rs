@@ -153,7 +153,7 @@ impl Launcher {
         if engine::bundled().is_none() {
             self.page = Page::Setup;
             self.error(tr(
-                "Install the full Wisp setup to use the bundled Rust engine.",
+                "Install the full Coconut setup to use the bundled Rust engine.",
             ));
             cx.notify();
             return;
@@ -275,7 +275,7 @@ impl Launcher {
             return;
         }
         if engine::bundled().is_none() {
-            self.error(tr("Install the full Wisp setup first."));
+            self.error(tr("Install the full Coconut setup first."));
             cx.notify();
             return;
         }
@@ -425,7 +425,7 @@ impl Launcher {
         match auth::remove(&self.home, &uuid) {
             Ok(next) => {
                 self.failed = false;
-                self.status = tr("Account removed from Wisp.");
+                self.status = tr("Account removed from Coconut.");
                 let changed = self.account.as_ref().map(|a| a.account.uuid.clone())
                     != next.as_ref().map(|a| a.account.uuid.clone());
                 self.account = next;

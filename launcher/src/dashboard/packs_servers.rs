@@ -799,7 +799,7 @@ impl Launcher {
                     .map(|d| match icon_from_list {
                         Some(icon) => d.child(img(icon).size_full()),
                         None => d.child(
-                            img("artwork/zedix.png")
+                            img("artwork/featured.png")
                                 .size_full()
                                 .object_fit(ObjectFit::Cover),
                         ),

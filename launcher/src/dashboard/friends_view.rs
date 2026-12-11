@@ -87,9 +87,9 @@ pub(super) fn worker(
         let keep_going = match wisp_launcher::shop::service() {
             None => {
                 send(FriendsUpdate::Unavailable(tr(
-                    "Friends need the Wisp server. Set its address in Settings, General.",
+                    "Friends need the Coconut server. Set its address in Settings, General.",
                 ))) && send(FriendsUpdate::ShopUnavailable(tr(
-                    "The Shop needs the Wisp server: your coins and items are kept there.",
+                    "The Shop needs the Coconut server: your coins and items are kept there.",
                 )))
             }
             Some(base) => {
@@ -210,7 +210,7 @@ fn collect(client: &mut Client, home: &Path, send: &dyn Fn(FriendsUpdate) -> boo
             if given > 0 {
                 send(FriendsUpdate::ShopNotice(
                     trf(
-                        "+{coins} Wisp Coins collected.",
+                        "+{coins} Coconut Coins collected.",
                         &[("coins", &given.to_string())],
                     ),
                     false,
@@ -643,7 +643,7 @@ impl Launcher {
                             (true, Some("playing"), Some(server)) => {
                                 (trf("Playing on {server}", &[("server", server)]), LIVE)
                             }
-                            (true, Some("playing"), None) => (tr("Playing Wisp"), LIVE),
+                            (true, Some("playing"), None) => (tr("Playing Coconut Client"), LIVE),
                             (true, _, _) => (tr("Online in launcher"), LIVE),
                             (false, _, _) if friend.last_seen > 0 => (
                                 trf(
@@ -800,7 +800,7 @@ impl Launcher {
                                 .child(tr(if collected {
                                     "+100 collected today, more tomorrow"
                                 } else {
-                                    "Open Wisp daily for 100 coins"
+                                    "Open Coconut daily for 100 coins"
                                 })),
                         ),
                 )

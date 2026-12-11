@@ -53,7 +53,7 @@ fn install_inner(
     cancelled(cancel)?;
     if engine::bundled().is_none() {
         return Err(tr(
-            "The bundled Rust game is missing. Reinstall Wisp using its full setup.",
+            "The bundled Rust game is missing. Reinstall Coconut using its full setup.",
         ));
     }
     let resources = home.join("resources").join(engine::version());
@@ -72,7 +72,7 @@ fn install_inner(
             });
         };
         let lock: Value = serde_json::from_str(include_str!("../../research-lock.json"))
-            .map_err(|_| tr("Wisp's bundled version information could not be read."))?;
+            .map_err(|_| tr("Coconut's bundled version information could not be read."))?;
         let inputs = provision(&lock, home, &fetch, cancel, &log)?;
         cancelled(cancel)?;
         engine::prepare_with_java(

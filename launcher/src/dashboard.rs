@@ -74,7 +74,7 @@ impl gpui::AssetSource for Assets {
             "icons/rocket" => Some(include_bytes!("../assets/icons/rocket.svg")),
             "icons/gear" => Some(include_bytes!("../assets/icons/gear.svg")),
             "icons/clock" => Some(include_bytes!("../assets/icons/clock.svg")),
-            "artwork/zedix.png" => Some(include_bytes!("../assets/artwork/zedix-logo.png")),
+            "artwork/featured.png" => Some(include_bytes!("../assets/artwork/hanami-logo.png")),
             "icons/shield-check" => Some(include_bytes!("../assets/icons/shield-check.svg")),
             "icons/user-circle" => Some(include_bytes!("../assets/icons/user-circle.svg")),
             "icons/refresh" => Some(include_bytes!("../assets/icons/refresh.svg")),
@@ -453,7 +453,7 @@ impl Launcher {
                     let (path, version) = this.update.take().expect("checked");
                     match wisp_launcher::updater::install(&path) {
                         Ok(()) => {
-                            this.status = trf("Updating to Wisp Client {version}…", &[("version", &version)]);
+                            this.status = trf("Updating to Coconut Client {version}…", &[("version", &version)]);
                             this.show_update(&version, update_view::Phase::Installing, cx);
                             // A moment for the update window to say so, as the installer's own
                             // progress window opens.
@@ -540,7 +540,7 @@ impl Launcher {
             shop: Default::default(),
             wallet,
             server_wallet: Default::default(),
-            shop_state: (!shop_view::LOCAL_SHOP).then(|| tr("Connecting to the Wisp server…")),
+            shop_state: (!shop_view::LOCAL_SHOP).then(|| tr("Connecting to the Coconut server…")),
             home,
             settings,
             prefs,
@@ -613,7 +613,7 @@ impl Launcher {
                     window_bounds: Some(WindowBounds::Windowed(bounds)),
                     app_id: Some("wisp-launcher".into()),
                     titlebar: Some(TitlebarOptions {
-                        title: Some(tr("Wisp Client update").into()),
+                        title: Some(tr("Coconut Client update").into()),
                         ..Default::default()
                     }),
                     ..Default::default()
@@ -747,7 +747,7 @@ impl Launcher {
                             self.load_avatar();
                         }
                         self.failed = false;
-                        self.status = tr("Minecraft is running. Closing Wisp keeps the game open.");
+                        self.status = tr("Minecraft is running. Closing Coconut keeps the game open.");
                         match self.prefs.after_launch {
                             wisp_launcher::prefs::AfterLaunch::KeepOpen => {}
                             wisp_launcher::prefs::AfterLaunch::Minimize => {
@@ -1055,7 +1055,7 @@ pub fn run(home: PathBuf, settings: Settings) {
                     window_min_size: Some(size(px(940.), px(530.))),
                     app_id: Some("wisp-launcher".into()),
                     titlebar: Some(TitlebarOptions {
-                        title: Some("Wisp Client".into()),
+                        title: Some("Coconut Client".into()),
                         appears_transparent: true,
                         ..Default::default()
                     }),

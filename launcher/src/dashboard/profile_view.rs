@@ -137,7 +137,7 @@ impl Launcher {
                                 div()
                                     .text_size(px(13. * s))
                                     .text_color(rgb(0x4ade80))
-                                    .child(tr(if self.child.is_some() { "Playing Wisp" } else { "Online in launcher" })),
+                                    .child(tr(if self.child.is_some() { "Playing Coconut Client" } else { "Online in launcher" })),
                             ),
                     )
                     .child(
@@ -249,7 +249,7 @@ impl Launcher {
                     div()
                         .text_size(px(36. * s))
                         .font_weight(FontWeight::SEMIBOLD)
-                        .child(tr(if busy { "Signing in…" } else { "Sign in to Wisp" })),
+                        .child(tr(if busy { "Signing in…" } else { "Sign in to Coconut Client" })),
                 )
                 .child(
                     div()
@@ -322,12 +322,12 @@ impl Launcher {
             .child(self.page_head(
                 ("Back to Home", Page::Home),
                 "Account",
-                "Your Microsoft account, your skin and the Wisp items you wear.",
+                "Your Microsoft account, your skin and the Coconut items you wear.",
                 None,
                 cx,
             ));
         if self.install_after_sign_in {
-            page = page.child(quiet("Sign in to install Minecraft. Wisp downloads the files and opens the game right after."));
+            page = page.child(quiet("Sign in to install Minecraft. Coconut downloads the files and opens the game right after."));
         }
         if self.browser_waiting {
             page = page.child(
@@ -345,7 +345,7 @@ impl Launcher {
                         div()
                             .flex_1()
                             .child(div().text_size(px(17. * s)).font_weight(FontWeight::SEMIBOLD).child(tr("Waiting for the Microsoft window")))
-                            .child(quiet("Sign in on the Microsoft page that just opened. Your password goes only to Microsoft, never to Wisp.")),
+                            .child(quiet("Sign in on the Microsoft page that just opened. Your password goes only to Microsoft, never to Coconut.")),
                     )
                     .child(self.profile_button("cancel-browser", "Cancel", "cancel-01", false).on_click(cx.listener(|this, _, _, cx| {
                         this.auth_cancel.store(true, Ordering::Relaxed);
@@ -370,7 +370,7 @@ impl Launcher {
                         div()
                             .flex_1()
                             .child(div().text_size(px(17. * s)).font_weight(FontWeight::SEMIBOLD).child(tr("Sign in at microsoft.com/link")))
-                            .child(quiet("Enter this code there. Your Microsoft password is never entered in Wisp.")),
+                            .child(quiet("Enter this code there. Your Microsoft password is never entered in Coconut.")),
                     )
                     .child(
                         div()
@@ -433,7 +433,7 @@ impl Launcher {
         page = page.child(section("cape", "Equipped", equipped.len().to_string()));
         if equipped.is_empty() {
             page = page.child(quiet(
-                "Nothing equipped yet. Claim the Wisp Founders Cape in the Store.",
+                "Nothing equipped yet. Claim the Coconut Founders Cape in the Store.",
             ));
         } else {
             let mut cards: Vec<gpui::AnyElement> = equipped
@@ -617,7 +617,7 @@ impl Launcher {
                 .child(tr(if cfg!(windows) {
                     "Accounts are kept encrypted for your Windows user. Your password only ever goes to Microsoft."
                 } else {
-                    "Sign-ins last until Wisp closes. Tokens are never saved in plain text."
+                    "Sign-ins last until Coconut closes. Tokens are never saved in plain text."
                 })),
         );
         div().size_full().child(

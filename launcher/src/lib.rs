@@ -160,7 +160,7 @@ impl Profile {
 
     pub fn validate(&self) -> Result<()> {
         if !self.binary.is_absolute() || !self.binary.is_file() {
-            return Err("Choose an existing local Wisp executable".into());
+            return Err("Choose an existing local Coconut executable".into());
         }
         if !self.resources.is_absolute() || !self.resources.is_dir() {
             return Err("Choose an existing prepared resources folder".into());
@@ -213,7 +213,7 @@ impl Profile {
 
     pub fn launch(&self) -> Result<Child> {
         if self.use_account {
-            return Err(i18n::tr("This instance uses a Microsoft account. Start it through Wisp's account-aware Play action.").into());
+            return Err(i18n::tr("This instance uses a Microsoft account. Start it through Coconut's account-aware Play action.").into());
         }
         self.launch_with_credentials(None)
     }

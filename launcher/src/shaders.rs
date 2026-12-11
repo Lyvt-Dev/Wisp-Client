@@ -134,7 +134,7 @@ pub fn install(profile: &Profile, source: &Path) -> Result<String, String> {
         .extension()
         .is_some_and(|e| e.eq_ignore_ascii_case("hshader"))
     {
-        return Err(tr("Choose a native Wisp .hshader package."));
+        return Err(tr("Choose a native Coconut .hshader package."));
     }
     let pack = Pack::read(source)?;
     let file = install_pack(profile, &pack)?;

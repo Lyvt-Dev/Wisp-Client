@@ -256,11 +256,11 @@ impl Home {
         let x = (cx - bw / 2.0).round();
         let mut y = (cy - 118.0).round();
         // The big wordmark over them.
-        let mark = "Wisp";
+        let mark = "Coconut";
         let mw = ui.measure(Face::Heading, 64.0, mark);
         ui.text(Face::Heading, 64.0, cx - mw / 2.0, y - 104.0, INK, mark);
         let tag = if festive::on() {
-            lang::get_or("wisp.home.tagline.christmas", "Merry Christmas from Wisp")
+            lang::get_or("wisp.home.tagline.christmas", "Merry Christmas from Coconut")
         } else {
             lang::get_or("wisp.home.tagline", "Client for Minecraft")
         };
