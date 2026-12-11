@@ -62,6 +62,7 @@ impl gpui::AssetSource for Assets {
             "artwork/hero.png" => Some(include_bytes!("../assets/artwork/wisp-hero.png")),
             "artwork/news.png" => Some(include_bytes!("../assets/artwork/wisp-news.png")),
             "artwork/aurora.png" => Some(include_bytes!("../assets/artwork/aurora-preview.png")),
+            "artwork/backdrop.jpg" => Some(include_bytes!("../assets/artwork/wisp-backdrop.jpg")),
             "artwork/logo.png" => {
                 Some(include_bytes!("../../crates/wisp-theme/icons/wisp-256.png"))
             }
@@ -290,8 +291,7 @@ struct Launcher {
     instance_menu: bool,
     /// Real Minecraft pictures from the player's own files, for the backdrop and the cards.
     art: shell::Art,
-    /// The window's size at the last frame, in pixels, and its physical pixels per pixel.
-    viewport: (f32, f32),
+    /// The window's physical pixels per pixel at the last frame.
     pixel_ratio: f32,
     avatar_key: Option<String>,
     avatar: Option<Arc<gpui::RenderImage>>,
@@ -575,7 +575,6 @@ impl Launcher {
             ui_scale: 0.8,
             instance_menu: false,
             art: shell::Art::default(),
-            viewport: (1340., 754.),
             pixel_ratio: 1.,
             avatar_key: None,
             avatar: None,
@@ -914,7 +913,6 @@ impl Render for Launcher {
             window.minimize_window();
         }
         theme::apply(&self.prefs);
-        self.viewport = (f32::from(viewport.width), f32::from(viewport.height));
         self.pixel_ratio = window.scale_factor();
         self.art.refresh(&self.home, &self.settings);
         self.content.refresh(

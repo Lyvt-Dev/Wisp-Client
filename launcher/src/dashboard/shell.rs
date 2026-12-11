@@ -7,10 +7,10 @@ use wisp_launcher::server_ping;
 /// The bundled pictures, for a launcher that has no Minecraft files yet.
 const CARD_ART: [&str; 3] = ["artwork/aurora.png", "artwork/news.png", "artwork/hero.png"];
 
+/// The bundled picture behind the whole window.
+const BACKDROP: &str = "artwork/backdrop.jpg";
 /// The folder in the launcher's home whose pictures become the backdrop and the cards.
 pub(super) const BACKGROUNDS: &str = "backgrounds";
-/// How long one background picture stays before the next.
-const BACKGROUND_TURN: Duration = Duration::from_secs(25);
 
 /// Real Minecraft pictures, found in the player's own files (never shipped with Wisp: they
 /// are Mojang's): pictures the player put in the backgrounds folder, each instance's newest
@@ -19,8 +19,6 @@ const BACKGROUND_TURN: Duration = Duration::from_secs(25);
 #[derive(Default)]
 pub(super) struct Art {
     checked: Option<Instant>,
-    /// When the backgrounds started turning.
-    started: Option<Instant>,
     /// The pictures in the backgrounds folder, by name.
     backgrounds: Vec<PathBuf>,
     /// The newest screenshot of each instance, in the profiles' order.
@@ -38,7 +36,6 @@ impl Art {
             return;
         }
         self.checked = Some(Instant::now());
-        self.started.get_or_insert_with(Instant::now);
         self.backgrounds = pictures(&home.join(BACKGROUNDS));
         self.screenshots = settings
             .profiles
@@ -54,17 +51,6 @@ impl Art {
             .map(|i| dir.join(format!("panorama_{i}.png")))
             .collect();
         self.panorama = sides.iter().all(|p| p.is_file()).then_some(sides);
-    }
-
-    /// The background picture showing now, if the folder has any: they take turns.
-    fn background(&self) -> Option<PathBuf> {
-        if self.backgrounds.is_empty() {
-            return None;
-        }
-        let turns = self.started.map_or(0, |t| {
-            (t.elapsed().as_secs() / BACKGROUND_TURN.as_secs()) as usize
-        });
-        Some(self.backgrounds[turns % self.backgrounds.len()].clone())
     }
 
     /// A card's picture: a background picture, else the instance's screenshot, else a
@@ -180,9 +166,7 @@ impl Launcher {
             })
     }
 
-    /// A picture from the backgrounds folder; else the selected instance's newest screenshot;
-    /// else the title screen's panorama, its left and front sides side by side (they meet
-    /// seamlessly); else the bundled banner.
+    /// Wisp's own artwork: always the same picture behind every page but the Store.
     fn backdrop_picture(&self) -> Div {
         let layer = div().absolute().inset_0().overflow_hidden();
         // The Store: a dark stage, the player's figure stands in front of it.
@@ -193,34 +177,7 @@ impl Launcher {
                 gpui::linear_color_stop(rgb(0x0b0b0d), 1.),
             ));
         }
-        let shot = self.art.background().or_else(|| {
-            self.settings
-                .profiles
-                .iter()
-                .position(|p| Some(&p.name) == self.settings.selected.as_ref())
-                .and_then(|i| self.art.screenshots.get(i).cloned().flatten())
-        });
-        if let Some(shot) = shot {
-            return layer.child(img(shot).size_full().object_fit(ObjectFit::Cover));
-        }
-        if let Some(sides) = &self.art.panorama {
-            let (w, h) = self.viewport;
-            let side = h.max(w / 2.);
-            return layer.child(
-                div()
-                    .absolute()
-                    .top(px((h - side) / 2.))
-                    .left(px((w - 2. * side) / 2.))
-                    .flex()
-                    .child(img(sides[3].clone()).size(px(side)))
-                    .child(img(sides[0].clone()).size(px(side))),
-            );
-        }
-        layer.child(
-            img(self.prefs.banner.asset())
-                .size_full()
-                .object_fit(ObjectFit::Cover),
-        )
+        layer.child(img(BACKDROP).size_full().object_fit(ObjectFit::Cover))
     }
 
     /// The bar over the window: the wordmark, the pages, then coins, friends, news, settings,
