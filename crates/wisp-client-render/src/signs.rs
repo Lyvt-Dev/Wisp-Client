@@ -169,6 +169,9 @@ impl SignData {
             let Some(t) = t else { return out };
             if let Some(Tag::List(messages)) = t.get("messages") {
                 for ((line, click), m) in out.lines.iter_mut().zip(&mut out.click).zip(messages) {
+                    // A list mixing plain strings and component objects (as servers
+                    // send it) wraps each line as `{"": line}`.
+                    let m = crate::scoreboard::unwrap_list_element(m);
                     *line = component_text(m);
                     *click = click_event(m);
                 }
@@ -215,8 +218,9 @@ fn component_text(tag: &Tag) -> String {
                 _ => s,
             }
         }
-        // Component.getString: translations and key binds resolved.
-        Tag::Compound(_) => {
+        // Component.getString: translations and key binds resolved; a list is
+        // its first component with the rest as siblings.
+        Tag::Compound(_) | Tag::List(_) => {
             crate::scoreboard::comp_text(&crate::scoreboard::tag_to_json(tag)).plain()
         }
         _ => String::new(),
@@ -266,6 +270,23 @@ mod tests {
         let mut decoded = SignData::default();
         decoded.decode(&tag);
         assert_eq!(decoded, data);
+    }
+    #[test]
+    fn mixed_message_lists_keep_their_text() {
+        let wrap = |t: Tag| Tag::compound([("", t)]);
+        let text = |s: &str| Tag::compound([("text", Tag::String(s.into()))]);
+        let side = Tag::compound([(
+            "messages",
+            Tag::List(vec![
+                wrap(text("Hi")),
+                wrap(Tag::String("plain".into())),
+                wrap(Tag::List(vec![text("a"), text("b")])),
+                wrap(Tag::String("".into())),
+            ]),
+        )]);
+        let mut decoded = SignData::default();
+        decoded.decode(&Tag::compound([("front_text", side)]));
+        assert_eq!(decoded.front.lines, ["Hi", "plain", "ab", ""].map(String::from));
     }
     #[test]
     fn a_mods_sign_like_name_does_not_make_it_a_sign() {
